@@ -3,7 +3,7 @@
 > **For AI assistants (ChatGPT, Copilot, Claude, Cursor, etc.) and team members.**
 > This file explains what was built, why, and how everything is connected.
 > Read it before you change code or documents, so the work stays consistent.
-> Last update: 8 November 2026 (course Week 6). See also `docs/Change_Requests.md`.
+> Last update: 16 December 2026 (course Week 12, Milestone 3 done). See also `docs/Change_Requests.md`.
 
 ## Türkçe kısa özet
 
@@ -11,8 +11,11 @@ Bu klasör, Haliç Üniversitesi **SEN4100 Yazılım Proje Yönetimi** dersinin 
 **Klinik Randevu Sistemi** (Python + Flask + SQL Server LocalDB). Kod çalışıyor, 33 otomatik test geçiyor.
 Uygulamada login (ADMIN / RECEPTIONIST), kurumsal tasarım ve logo, raporlama, departman ve randevu nedeni
 ekranları var (değişiklik talepleri CR-001..CR-004). Randevu durumları için yeni yapı (CR-005) **beklemede**.
-**Milestone 1** ve **Milestone 2** belgeleri hazır (Markdown + Word). **Milestone 3 henüz başlamadı**
-(Hafta 13'te teslim). Tüm sayısal değerler (PERT, CPM, COCOMO, risk) `tools/pm_calculations.py`
+**Milestone 1**, **Milestone 2** ve **Milestone 3** belgeleri hazır (Markdown + Word). M3 (16 Aralık 2026):
+QA/test raporu, SCM denetimi (Git dal ağacı), EVM raporu, IEEE final dokümanı, risk denetimi + kapanış +
+retrospektif tek Word dosyasında: `docs/Word/M3_Combined_Report.docx`. Sözlü savunma sunumu (10 slayt):
+`docs/Presentation/CAS_M3_Presentation.pptx`. **Dikkat:** EVM'deki gerçekleşen saatler (STATUS, FINAL_HOURS)
+ve düzeltici eylemler takım tarafından onaylanmalı; değişirse script'i çalıştırıp belgeleri yeniden üretin. Tüm sayısal değerler (PERT, CPM, COCOMO, risk) `tools/pm_calculations.py`
 tarafından hesaplanır. Belgeleri değiştirince Word dosyalarını `tools/build_docx.py` ile yeniden üretin.
 Belgeler basit İngilizce ile yazılır.
 
@@ -41,7 +44,7 @@ Milestones required by the course (syllabus, Week 1 notes section 6):
 |---|---|---|---|
 | M1 (5%) | Week 4 (23 Oct 2026) | Concept proposal & stakeholder analysis, project charter, scope & assumptions/constraints | **Done** |
 | M2 (5%) | Week 7 (13 Nov 2026) | WBS + dictionary, CPM/PERT network & critical path, baseline Gantt & algorithmic effort estimation, risk register (qualitative matrix) | **Done** |
-| M3 (10%) | Week 13 (25 Dec 2026) | SCM audit (Git branch tree), EVM report, final IEEE documentation, oral defense & retrospective | **Not started (on purpose)** |
+| M3 (10%) | Week 13 (25 Dec 2026) | SCM audit (Git branch tree), EVM report, final IEEE documentation, oral defense & retrospective | **Done** (16 Dec 2026) |
 
 The instructor's lecture notes (`Week 1..6 Lecture Notes*.docx`) are in the project folder on Burak's
 computer, but they are **git-ignored** (instructor material). The documents follow what those notes ask
@@ -175,11 +178,18 @@ Key values (current baseline):
 | Risks | 11 risks, RE = P x I, P in {0.1, 0.3, 0.5, 0.7, 0.9}, I in 1..5; Red >= 2.0, Yellow 1.0-1.9, Green < 1.0 |
 | Measured code size | 1,933 non-blank lines after CR-001..004 (Python 846, HTML 604, CSS+SVG 162, SQL 126, tests 195); it was 920 at the M2 baseline |
 | Change requests | CR-001..004 approved, 54 h taken from the 56 h management reserve; baseline 560 h unchanged |
+| EVM (status 4 Dec 2026, end of Week 10) | PV 78,061 / EV 73,875 / AC 77,850 TL; SPI 0.946, CPI 0.949, EAC 88,520 TL, TCPI 1.65, forecast 58.3 days |
+| Closure (Week 12) | Baseline work 588 h (+5%), + 54 h CRs = 642 h (26 h above the 616 h ceiling); final CPI 0.952; deadline met |
+| Quality | 33 tests; 9 rule tests + 98% coverage of `scheduling.py` re-run 16 Dec (Linux); defects DEF-1, DEF-2; DD 1.04/KLOC; DRE 100% provisional |
+| SCM | 27 non-merge commits (Burak 19 = 70%), 21 merges, 18 branches; findings F-1..F-5 in 3.2 |
 
 Values that were **assumed** while writing (the team should confirm or change them): KPI targets
 SPI/CPI >= 0.90, effort ceiling 616 h, PM can approve changes up to 8 person-hours alone, project
 code "SEN4100-CAS", sprint demos at the end of Weeks 5, 7 and 9, benefit derivation behind the 60,000 TL/year, risk owners and responses,
 NPV/ROI cash-flow assumptions (benefit 60,000 TL/year, maintenance 10,000 TL/year).
+M3 values written as a draft (team must confirm): actual hours per activity (`STATUS`, `FINAL_HOURS` in
+`tools/pm_calculations.py`), percent complete of J/K at Week 10, sprint points done (`SPRINT_POINTS`),
+corrective actions CA-1..CA-4 (3.3), usability count of 13 actions, defect log (3.1), speaker split (3.5).
 
 ## 6. Documents
 
@@ -189,10 +199,16 @@ docs/
                    1.3 Scope statement, assumptions & constraints (+ WBS, 3-package dictionary)
   M2_Milestone2/   2.1 WBS & dictionary, 2.2 CPM/PERT & critical path,
                    2.3 Baseline Gantt & effort estimation (FP + COCOMO), 2.4 Risk register
-  figures/         wbs.png, cpm_network.png, gantt_baseline.png, risk_matrix.png,
+  M3_Milestone3/   3.1 QA & test report, 3.2 SCM audit & change control, 3.3 EVM report,
+                   3.4 Final documentation (IEEE SPMP/SRS/design/install/user guide),
+                   3.5 Risk audit, closure, retrospective, oral defense plan
+  Presentation/    CAS_M3_Presentation.pptx (10 slides for the oral defense, speaker notes inside)
+  Release_Notes.md v0.1.0-alpha, v0.2.0-beta, v1.0.0
+  figures/         wbs.png, cpm_network.png, gantt_baseline.png, risk_matrix.png, evm_scurve.png,
+                   git_branch_tree.png + scm_audit.md (from tools/scm_audit.py),
                    screen_*.png (app screenshots), results.md (all calculation tables)
   Change_Requests.md  change log CR-001..CR-005 (scope changes after M2 baseline)
-  M1_Combined_Report.md, M2_Combined_Report.md  GENERATED by tools/merge_milestones.py: one report
+  M1/M2/M3_Combined_Report.md  GENERATED by tools/merge_milestones.py: one report
                    per milestone (Burak wants M1 and M2 as SEPARATE Word files), each starting with a
                    table that maps every syllabus / lecture-note "Alignment" requirement to a chapter
   backlog/         Product_Backlog.csv (user stories, story points, sprints) + setup steps for the
@@ -235,25 +251,23 @@ Writing rules (asked by Burak):
   push, open a Pull Request into `develop`. Merge `develop` into `main` at each milestone and tag it
   (`m3-baseline`, `v1.0.0`).
 
-## 8. Next steps (Milestone 3, due Week 13)
+## 8. Milestone 3 status and what is left (16 Dec 2026)
 
-Do these only when the team decides to start M3:
+M3 is written: `docs/M3_Milestone3/3.1..3.5`, merged into `docs/Word/M3_Combined_Report.docx`,
+presentation `docs/Presentation/CAS_M3_Presentation.pptx`. Added for the SCM audit: CI
+(`.github/workflows/ci.yml`, 9 rule tests + coverage gate), PR template with the Definition of Done,
+`app/requirements-lock.txt`, `app/.env.example`, `docs/Release_Notes.md`, `tools/scm_audit.py`.
+EVM: `python tools/pm_calculations.py --evm` (writes results.md and evm_scurve.png).
+Rebuild: `python tools/merge_milestones.py && python tools/build_docx.py`.
 
-1. **EVM report** (status date: end of Week 10 = working day 50, 4 Dec 2026).
-   `tools/pm_calculations.py` already has EVM code: run `python tools/pm_calculations.py --evm`.
-   The `STATUS` dictionary in that script holds **sample** percent-complete and actual hours.
-   **Replace them with the team's real timesheet hours before using the report.**
-2. **SCM audit:** configuration items, branching model, branch tree from
-   `git log --graph --all --decorate --oneline`, commits per member (`git shortlog -sn --all`),
-   audit checklist, findings.
-3. **Final IEEE documentation** (IEEE 1058 SPMP + IEEE 830/29148 SRS structure): requirements,
-   design (4 tables), implementation, tests, planned vs actual (estimated 1.78 KLOC vs measured size),
-   installation guide, screenshots in `docs/figures/`.
-4. **Retrospective & oral defense:** went well / not well / lessons / actions, demo script,
-   presentation split between the 4 members.
-
-Put M3 files in `docs/M3_Milestone3/` with names `3.1_...md`, `3.2_...md`, etc., then run
-`python tools/build_docx.py`.
+Left for the team (manual, on GitHub or Burak's PC):
+1. Confirm the draft M3 values listed in section 5 (hours, corrective actions); re-run the scripts if they change.
+2. Run the full 33-test suite on Burak's PC before the release tag.
+3. Tags: `v0.1.0-alpha` (= m1-baseline), `v0.2.0-beta` (= m2-baseline), `v1.0.0` and `m3-baseline` on main
+   (commands at the end of 3.2), then `python tools/scm_audit.py` to refresh the branch tree.
+4. Branch protection on `main` (1 approval + CI), issues from the backlog with labels
+   `user-story`, `change-request`, `tech-debt`; replace "[GitHub Projects board link - to be added]".
+5. Each member commits with their own Git identity (audit finding F-1).
 
 ## 9. Rules for anyone (human or AI) changing this project
 

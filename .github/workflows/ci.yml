@@ -1,0 +1,33 @@
+# Continuous integration for the Clinic Appointment System (SCM audit, document 3.2)
+# Runs on every push and pull request: install the locked dependencies, compile all
+# Python files and run the 9 business-rule tests. The 24 database tests need SQL Server
+# LocalDB and run on a member's Windows PC before each merge (technical debt TD-3).
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**", "bugfix/**", "test/**", "docs/**", "chore/**"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  rule-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ODBC library (needed to import pyodbc)
+        run: sudo apt-get update && sudo apt-get install -y unixodbc
+      - name: Install locked dependencies
+        run: pip install -r requirements-lock.txt coverage
+      - name: Compile all Python files
+        run: python -m compileall -q clinic tests
+      - name: Business-rule tests with coverage
+        run: |
+          python -m coverage run --source=clinic -m unittest tests.test_clinic.SchedulingRulesTest -v
+          python -m coverage report --include="clinic/scheduling.py" --fail-under=70

@@ -53,11 +53,23 @@ ACTIVITIES = [
 ]
 
 # EVM status at end of Week 10: (percent complete, actual hours)
+# Percent complete uses the 0/100 rule for finished activities and weighted sub-deliverables
+# for the two open ones (J: 33 tests done out of ~41 planned, K: 3.1-3.2 drafted out of 3.1-3.5).
+# Actual hours = hours the members reported per activity (baseline work only; CR work is separate).
 STATUS = {
     "A": (100, 32), "B": (100, 55), "C": (100, 40), "D": (100, 52), "E": (100, 50),
-    "F": (100, 66), "G": (100, 44), "H": (90, 85), "I": (50, 14), "J": (40, 20),
-    "K": (20, 8), "L": (0, 0),
+    "F": (100, 66), "G": (100, 44), "H": (100, 88), "I": (100, 32), "J": (80, 46),
+    "K": (30, 14), "L": (0, 0),
 }
+# Actual hours at closure (end of Week 12, all activities 100% done)
+FINAL_HOURS = {
+    "A": 32, "B": 55, "C": 40, "D": 52, "E": 50, "F": 66, "G": 44, "H": 88, "I": 32,
+    "J": 56, "K": 48, "L": 25,
+}
+CR_HOURS = 54            # CR-001..CR-004, paid from the 56 h management reserve (outside BAC)
+MANAGEMENT_RESERVE = 56
+# Agile view: story points (backlog) planned and done per sprint (0/100 rule per story)
+SPRINT_POINTS = [("Sprint 1 (W4-5)", 17, 17), ("Sprint 2 (W6-7)", 16, 16), ("Sprint 3 (W8-9)", 16 + 16, 24)]
 
 # Risk register: id, short name, category, probability (0.1-0.9), impact (1-5)
 RISKS = [
@@ -527,23 +539,71 @@ def evm(act, order, finish):
     md(f"| Estimated duration | {finish:.1f} / SPI | {eac_t:.1f} days | forecast finish |")
     md()
 
+    md("Root cause and CPM check: the only open work at the status date is on the critical path "
+       "(J testing, K documentation). Both started late because Sprint 3 capacity went to CR-001..CR-004.")
+    md()
+
+    # Agile earned value (story points)
+    md("## Agile view: story points per sprint (0/100 rule)")
+    md()
+    md("| Sprint | Planned points | Done points | Done / planned |")
+    md("|---|---|---|---|")
+    tp = td = 0
+    for name, planned, done in SPRINT_POINTS:
+        tp, td = tp + planned, td + done
+        md(f"| {name} | {planned} | {done} | {done / planned * 100:.0f}% |")
+    md(f"| **Total** | **{tp}** | **{td}** | **{td / tp * 100:.0f}%** |")
+    md()
+
+    # Baseline vs actual at closure
+    md("## Baseline vs actual at closure (end of Week 12)")
+    md()
+    md("| ID | Activity | Planned h | Actual h | Variance h | Variance % |")
+    md("|---|---|---|---|---|---|")
+    fp = fa = 0
+    for aid in order:
+        a = act[aid]
+        h = FINAL_HOURS[aid]
+        fp, fa = fp + a["hours"], fa + h
+        md(f"| {aid} | {a['name']} | {a['hours']} | {h} | {h - a['hours']:+d} | {(h - a['hours']) / a['hours'] * 100:+.1f}% |")
+    md(f"| | **Baseline work** | **{fp}** | **{fa}** | **{fa - fp:+d}** | **{(fa - fp) / fp * 100:+.1f}%** |")
+    md(f"| | Change requests CR-001..004 (reserve) | 0 | {CR_HOURS} | {CR_HOURS:+d} | |")
+    md(f"| | **All work** | **{fp}** | **{fa + CR_HOURS}** | **{fa + CR_HOURS - fp:+d}** | **{(fa + CR_HOURS - fp) / fp * 100:+.1f}%** |")
+    md()
+    md(f"- Final CPI (baseline work) = {fp} / {fa} = **{fp / fa:.3f}**; "
+       f"final cost {fa * HOURLY_RATE:,} TL vs BAC {fp * HOURLY_RATE:,} TL")
+    md(f"- With change requests: {fa + CR_HOURS} h vs approved ceiling {fp + MANAGEMENT_RESERVE} h "
+       f"(560 h + {MANAGEMENT_RESERVE} h reserve) -> {fa + CR_HOURS - fp - MANAGEMENT_RESERVE:+d} h")
+    md()
+
     # S-curve
     days = [i / 2 for i in range(0, int(finish * 2) + 2)]
     pv_curve = [sum(planned_hours_until(act[a], d) for a in order) * HOURLY_RATE / 1000 for d in days]
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.plot(days, pv_curve, color="#2e86ab", lw=2, label="PV (planned value, baseline)")
-    ax.plot([0, STATUS_DAY], [0, ev / 1000], color="#27ae60", lw=2, marker="o", label="EV (earned value)")
-    ax.plot([0, STATUS_DAY], [0, ac / 1000], color="#c0392b", lw=2, marker="o", label="AC (actual cost)")
+    # EV and AC curves: each activity's status value is spread over its scheduled days up to the status date
+    def done_until(a, d):
+        end = min(a["ef"], STATUS_DAY)
+        if d <= a["es"] or end <= a["es"]:
+            return 0.0
+        return min(1.0, (d - a["es"]) / (end - a["es"]))
+    past = [d for d in days if d <= STATUS_DAY]
+    ev_curve = [sum(act[a]["hours"] * STATUS[a][0] / 100 * done_until(act[a], d) for a in order)
+                * HOURLY_RATE / 1000 for d in past]
+    ac_curve = [sum(STATUS[a][1] * done_until(act[a], d) for a in order) * HOURLY_RATE / 1000 for d in past]
+    ax.plot(past, ev_curve, color="#27ae60", lw=2, label="EV (earned value)")
+    ax.plot(past, ac_curve, color="#c0392b", lw=2, label="AC (actual cost)")
+    ax.plot([STATUS_DAY, STATUS_DAY], [ev / 1000, ac / 1000], "o", color="#333")
     ax.plot([STATUS_DAY, finish / spi], [ac / 1000, eac / 1000], color="#c0392b", ls=":", lw=1.5,
             label="Forecast (EAC)")
     ax.axhline(bac / 1000, color="#555", ls="--", lw=1)
-    ax.text(1, bac / 1000 + 1, f"BAC = {bac / 1000:.1f}k TL", fontsize=9)
+    ax.text(25, bac / 1000 + 1, f"BAC = {bac / 1000:.1f}k TL", fontsize=9)
     ax.axvline(STATUS_DAY, color="#999", ls="--", lw=1)
-    ax.text(STATUS_DAY + 0.5, 5, "Status date\n(end of Week 10)", fontsize=9)
+    ax.text(STATUS_DAY - 0.5, 40, "Status date\n(end of Week 10)", fontsize=9, ha="right")
     ax.set_xlabel("Working day")
     ax.set_ylabel("Thousand TL")
     ax.set_title(f"EVM S-curve   SPI = {spi:.2f}   CPI = {cpi:.2f}")
-    ax.legend(loc="lower right")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, 0.88))
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIG / "evm_scurve.png", dpi=150)

@@ -26,11 +26,15 @@ docs/
   Change_Requests.md  Scope changes after the M2 baseline (CR-001 ... CR-005)
   M1_Milestone1/      Concept & stakeholders, charter, scope        (Week 4)
   M2_Milestone2/      WBS, CPM/PERT, Gantt & estimation, risks      (Week 7)
-  (M3_Milestone3/     SCM audit, EVM, final IEEE document, retro    (Week 13) - later)
+  M3_Milestone3/      QA, SCM audit, EVM, final IEEE document, closure (Week 13)
+  Presentation/       Oral defense slides (CAS_M3_Presentation.pptx)
+  Release_Notes.md    Versions v0.1.0-alpha, v0.2.0-beta, v1.0.0
   figures/            Charts and screenshots (+ results.md with all calculations)
   Word/               The same documents as .docx (with cover page)
 tools/
   pm_calculations.py  PERT, CPM, Function Points, COCOMO, risk matrix (+ EVM with --evm) -> figures
+  scm_audit.py        Git branch tree picture and commit statistics for the SCM audit
+  merge_milestones.py One combined report per milestone (M1, M2, M3)
   build_docx.py       Markdown -> Word converter
 ```
 

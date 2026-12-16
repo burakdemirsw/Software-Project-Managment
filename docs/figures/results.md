@@ -198,6 +198,72 @@ The FP size (1.78 KLOC) and the module estimate (1.68 KLOC) differ by +6.2%. We 
 - COCOMO covers design, coding, testing and project management of the software; the whole WBS (560 h) has the same coverage, so the full WBS is compared.
 - Difference Intermediate COCOMO vs WBS: -1.6%
 
+## Earned Value Management (status date: end of Week 10, working day 50, 2026-12-04)
+
+Cost unit: person-hours x 150 TL. BAC = 560 h x 150 = 84,000 TL
+
+| ID | Activity | Budget (TL) | % complete | PV (TL) | EV (TL) | AC (TL) |
+|---|---|---|---|---|---|---|
+| A | Project initiation & concept proposal | 4,500 | 100% | 4,500 | 4,500 | 4,800 |
+| B | Requirements & stakeholder analysis | 7,500 | 100% | 7,500 | 7,500 | 8,250 |
+| C | Project planning (WBS, schedule, cost, risk) | 6,750 | 100% | 6,750 | 6,750 | 6,000 |
+| D | System & UI design | 7,500 | 100% | 7,500 | 7,500 | 7,800 |
+| E | Database design & implementation | 6,750 | 100% | 6,750 | 6,750 | 7,500 |
+| F | Patient module | 9,000 | 100% | 9,000 | 9,000 | 9,900 |
+| G | Doctor & schedule module | 6,750 | 100% | 6,750 | 6,750 | 6,600 |
+| H | Appointment booking module | 12,000 | 100% | 12,000 | 12,000 | 13,200 |
+| I | Reports & dashboard | 4,500 | 100% | 4,500 | 4,500 | 4,800 |
+| J | Testing & bug fixing | 8,250 | 80% | 8,250 | 6,600 | 6,900 |
+| K | Final documentation (IEEE) | 6,750 | 30% | 4,561 | 2,025 | 2,100 |
+| L | Retrospective & presentation | 3,750 | 0% | 0 | 0 | 0 |
+| | **Total** | **84,000** | | **78,061** | **73,875** | **77,850** |
+
+| Metric | Formula | Value | Meaning |
+|---|---|---|---|
+| Schedule Variance | SV = EV - PV | -4,186 TL | behind schedule |
+| Cost Variance | CV = EV - AC | -3,975 TL | over budget |
+| Schedule Performance Index | SPI = EV / PV | 0.946 | 94.6% of planned work done |
+| Cost Performance Index | CPI = EV / AC | 0.949 | 0.95 TL of value per 1 TL spent |
+| Estimate at Completion | EAC = BAC / CPI | 88,520 TL | expected final cost |
+| Estimate to Complete | ETC = EAC - AC | 10,670 TL | cost of remaining work |
+| Variance at Completion | VAC = BAC - EAC | -4,520 TL | expected over/under run |
+| To-Complete Performance Index | TCPI = (BAC - EV) / (BAC - AC) | 1.646 | needed efficiency |
+| Estimated duration | 55.2 / SPI | 58.3 days | forecast finish |
+
+Root cause and CPM check: the only open work at the status date is on the critical path (J testing, K documentation). Both started late because Sprint 3 capacity went to CR-001..CR-004.
+
+## Agile view: story points per sprint (0/100 rule)
+
+| Sprint | Planned points | Done points | Done / planned |
+|---|---|---|---|
+| Sprint 1 (W4-5) | 17 | 17 | 100% |
+| Sprint 2 (W6-7) | 16 | 16 | 100% |
+| Sprint 3 (W8-9) | 32 | 24 | 75% |
+| **Total** | **65** | **57** | **88%** |
+
+## Baseline vs actual at closure (end of Week 12)
+
+| ID | Activity | Planned h | Actual h | Variance h | Variance % |
+|---|---|---|---|---|---|
+| A | Project initiation & concept proposal | 30 | 32 | +2 | +6.7% |
+| B | Requirements & stakeholder analysis | 50 | 55 | +5 | +10.0% |
+| C | Project planning (WBS, schedule, cost, risk) | 45 | 40 | -5 | -11.1% |
+| D | System & UI design | 50 | 52 | +2 | +4.0% |
+| E | Database design & implementation | 45 | 50 | +5 | +11.1% |
+| F | Patient module | 60 | 66 | +6 | +10.0% |
+| G | Doctor & schedule module | 45 | 44 | -1 | -2.2% |
+| H | Appointment booking module | 80 | 88 | +8 | +10.0% |
+| I | Reports & dashboard | 30 | 32 | +2 | +6.7% |
+| J | Testing & bug fixing | 55 | 56 | +1 | +1.8% |
+| K | Final documentation (IEEE) | 45 | 48 | +3 | +6.7% |
+| L | Retrospective & presentation | 25 | 25 | +0 | +0.0% |
+| | **Baseline work** | **560** | **588** | **+28** | **+5.0%** |
+| | Change requests CR-001..004 (reserve) | 0 | 54 | +54 | |
+| | **All work** | **560** | **642** | **+82** | **+14.6%** |
+
+- Final CPI (baseline work) = 560 / 588 = **0.952**; final cost 88,200 TL vs BAC 84,000 TL
+- With change requests: 642 h vs approved ceiling 616 h (560 h + 56 h reserve) -> +26 h
+
 ## Risk exposure (RE = P x I)
 
 | ID | Risk | Category | P | I | RE | Zone |
