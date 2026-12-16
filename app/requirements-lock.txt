@@ -1,0 +1,12 @@
+# Exact versions tested for release v1.0.0 (lock file, SCM audit document 3.2).
+# Install with:  pip install -r requirements-lock.txt
+# requirements.txt keeps the minimum versions; update both files together.
+blinker==1.9.0
+click==8.5.1
+colorama==0.4.6 ; sys_platform == "win32"
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+pyodbc==5.5.0
+Werkzeug==3.1.9

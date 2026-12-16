@@ -7,3 +7,5 @@ instance/
 # course lecture notes (instructor material, not part of the project)
 Week*Lecture*.docx
 ~$*
+.env
+.coverage

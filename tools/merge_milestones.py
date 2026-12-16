@@ -3,7 +3,8 @@
 Run:  python tools/merge_milestones.py   (then python tools/build_docx.py)
 Output (generated - edit the source documents, not these files):
   docs/M1_Combined_Report.md   = 1.1 + 1.2 + 1.3
-  docs/M2_Combined_Report.md   = 2.1 + 2.2 + 2.3 + 2.4
+  docs/M2_Combined_Report.md   = 2.1 + 2.2 + 2.3 + 2.4 + 2.5
+  docs/M3_Combined_Report.md   = 3.1 + 3.2 + 3.3 + 3.4 + 3.5
 """
 import re
 from pathlib import Path
@@ -80,6 +81,50 @@ REPORTS = [
              "Chapter 2.4"),
             ("Resource loading and levelling of the schedule", "Chapter 2.2"),
             ("Change control after the baseline (scope changes CR-001..CR-005)", "Chapter 2.5"),
+        ],
+    },
+    {
+        "out": "M3_Combined_Report.md",
+        "folder": "M3_Milestone3",
+        "title": "Milestone 3 Report: Execution, Quality, Control and Closure",
+        "milestone": "Milestone 3 (Week 13)",
+        "date": "16 December 2026",
+        "history": [("1.0", "16 Dec 2026", "Milestone 3 deliverables: QA and test report, SCM audit with Git branch "
+                     "tree, EVM report, final IEEE documentation, risk audit, closure, retrospective and "
+                     "oral defense plan.")],
+        "intro": ("This report contains all Milestone 3 deliverables of the Clinic Appointment System "
+                  "project: quality assurance and testing, the software configuration management (SCM) audit "
+                  "with change control, the earned value management (EVM) report, the final project "
+                  "documentation in IEEE format, and the risk audit, project closure and retrospective. All "
+                  "numbers come from tools/pm_calculations.py and tools/scm_audit.py."),
+        "coverage": [
+            ("Software Configuration Management Audit (Git branch tree) (syllabus)", "Chapter 3.2"),
+            ("Earned Value Management (EVM) Performance Tracking Report (syllabus)", "Chapter 3.3"),
+            ("Comprehensive Final Project Documentation (IEEE format) (syllabus)", "Chapter 3.4"),
+            ("Live Team Oral Defense & Project Management Retrospective (syllabus)",
+             "Chapter 3.5 sections 6-7; presentation file"),
+            ("Written Definition of Done on the board / repository (Week 7)",
+             "Chapter 3.1 section 2; .github/pull_request_template.md"),
+            ("ISO/IEC 25010 profile: top 3 quality attributes, each with a measurable NFR test (Week 7)",
+             "Chapter 3.1 section 3"),
+            ("Technical debt backlog with a tech-debt label (Week 7)", "Chapter 3.1 section 7"),
+            ("Branch protection on main, every change through a PR linked to an issue (Week 8)",
+             "Chapter 3.2 sections 8-9 (findings F-2..F-4 and actions)"),
+            ("Semantic release tags (v0.1.0-alpha, v0.2.0-beta, v1.0.0) with release notes (Week 8)",
+             "Chapter 3.2 section 3; docs/Release_Notes.md"),
+            ("Reproducible setup: dependency lock file, .env.example (Week 8)", "Chapter 3.2 section 7"),
+            ("Change control log with 2-3 changes, impact evaluation and CCB decision (Week 8)",
+             "Chapter 3.2 section 6; docs/Change_Requests.md"),
+            ("Baseline and status snapshot: PV, EV, AC at a clear checkpoint (Week 9)", "Chapter 3.3 sections 2-3"),
+            ("Variance and trend reporting: SV, CV, SPI, CPI, velocity, root causes (Week 9)",
+             "Chapter 3.3 sections 4, 5, 7"),
+            ("Corrective action log (Week 9)", "Chapter 3.3 section 6"),
+            ("Baseline vs actual comparison with change requests and schedule shifts (Week 10)",
+             "Chapter 3.5 section 4; Chapter 3.3 section 8"),
+            ("Quality and risk summary: test results, known issues, how top risks played out (Week 10)",
+             "Chapter 3.5 sections 2-3; Chapter 3.1 section 5"),
+            ("Team post-mortem: 3 honest lessons (worked well, bottleneck, do differently) (Week 10)",
+             "Chapter 3.5 section 6"),
         ],
     },
 ]
