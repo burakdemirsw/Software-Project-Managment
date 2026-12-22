@@ -237,7 +237,7 @@ Writing rules (asked by Burak):
 - Branches now: `feature/m1-docs`, `feature/database`, `feature/patient-module`,
   `feature/doctor-module`, `feature/appointment-booking`, `bugfix/double-booking-index`,
   `feature/dashboard`, `test/unit-tests`, `feature/m2-docs`, `chore/word-export`, `develop`, `main`.
-- Tags: `m1-baseline`, `m2-baseline`.
+- Tags: `m1-baseline` = `v0.1.0-alpha`, `m2-baseline` = `v0.2.0-beta`, `m3-baseline` = `v1.0.0` (on `main`, 22 Dec 2026).
 - Commit messages: Conventional Commits style, e.g. `feat(appointments): ...`, `fix(db): ...`,
   `docs(m2): ...`, `test: ...`, `chore(tools): ...`.
 - One real merge conflict happened (`app/clinic/__init__.py` when the patient and doctor branches
@@ -263,8 +263,8 @@ Rebuild: `python tools/merge_milestones.py && python tools/build_docx.py`.
 Left for the team (manual, on GitHub or Burak's PC):
 1. Confirm the draft M3 values listed in section 5 (hours, corrective actions); re-run the scripts if they change.
 2. Run the full 33-test suite on Burak's PC before the release tag.
-3. Tags: `v0.1.0-alpha` (= m1-baseline), `v0.2.0-beta` (= m2-baseline), `v1.0.0` and `m3-baseline` on main
-   (commands at the end of 3.2), then `python tools/scm_audit.py` to refresh the branch tree.
+3. Done 22 Dec 2026: M3 branches pushed to GitHub; tags `v0.1.0-alpha` (= m1-baseline), `v0.2.0-beta`
+   (= m2-baseline), `v1.0.0` and `m3-baseline` on main. Optional: `python tools/scm_audit.py` to refresh the branch tree.
 4. Branch protection on `main` (1 approval + CI), issues from the backlog with labels
    `user-story`, `change-request`, `tech-debt`; replace "[GitHub Projects board link - to be added]".
 5. Each member commits with their own Git identity (audit finding F-1).
