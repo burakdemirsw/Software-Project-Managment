@@ -28,10 +28,10 @@ We use Semantic Versioning (MAJOR.MINOR.PATCH). Each version is a Git tag on `ma
 - CI runs only the 9 rule tests; the 24 database tests run on a Windows PC with SQL Server LocalDB.
 - No online self-booking, SMS / e-mail, payments or medical records (out of scope).
 
-## v0.2.0-beta (design baseline, Milestone 2, tag `m2-baseline`)
+## v0.2.0-beta (design baseline, Milestone 2, tags `v0.2.0-beta` / `m2-baseline`)
 
 - M2 documents (WBS, CPM/PERT, Gantt, estimation, risk register) and the first code increment: patients, doctors, booking, dashboard, 19 tests.
 
-## v0.1.0-alpha (functional baseline, Milestone 1, tag `m1-baseline`)
+## v0.1.0-alpha (functional baseline, Milestone 1, tags `v0.1.0-alpha` / `m1-baseline`)
 
 - M1 documents: concept proposal and stakeholder analysis, charter, scope statement with assumptions and constraints.

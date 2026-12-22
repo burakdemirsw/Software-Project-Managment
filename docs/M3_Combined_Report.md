@@ -171,7 +171,7 @@ A **baseline** is a reviewed and approved version of SCIs. After a baseline, any
 | Allocated / design baseline | M2 documents + database design + first code increment | `m2-baseline` | v0.2.0-beta | Week 7 |
 | Product baseline | Tested system after CR-001..CR-004 + all M3 documents | `m3-baseline` | **v1.0.0** | Week 12 |
 
-The SemVer tags `v0.1.0-alpha` and `v0.2.0-beta` are added on the same commits as the old `m1-baseline` and `m2-baseline` tags, so both names work. `v1.0.0` is created on `main` after the final merge (commands in section 8). Each version has release notes in `docs/Release_Notes.md` (closed items and known limitations).
+The SemVer tags `v0.1.0-alpha` and `v0.2.0-beta` are added on the same commits as the old `m1-baseline` and `m2-baseline` tags, so both names work. `v1.0.0` and `m3-baseline` were created on `main` after the final merge on 22 December 2026 (commands in section 8). Each version has release notes in `docs/Release_Notes.md` (closed items and known limitations).
 
 ## 4. Branching model and branch tree
 
@@ -269,7 +269,7 @@ Before the final release we did two audits:
 | 4 | Database scripts in Git create the full schema and sample data | PCA | Pass |
 | 5 | Documents M1, M2, M3 and their Word files are in `docs/` and match the code version | PCA | Pass |
 | 6 | Release notes list closed items and known limitations | PCA | Pass (`docs/Release_Notes.md`) |
-| 7 | Baselines are tagged | PCA | Partly: `m1-baseline`, `m2-baseline` exist; `v1.0.0` is added at the final merge |
+| 7 | Baselines are tagged | PCA | Pass: `m1-baseline` = `v0.1.0-alpha`, `m2-baseline` = `v0.2.0-beta`, `m3-baseline` = `v1.0.0` on `main` (22 Dec) |
 | 8 | No secrets or real personal data in the repository | PCA | Pass (only demo accounts, documented as TD-4) |
 | 9 | Each member commits with their own Git identity | Process | **Finding F-1** |
 | 10 | Work enters `develop` and `main` through reviewed pull requests | Process | **Finding F-2** |
@@ -288,7 +288,7 @@ We report the findings honestly, because an audit is useful only when it shows t
 | F-4 | Commits name CR numbers but not GitHub issue numbers; the GitHub Projects board was not created. | The backlog was kept in a CSV file. | Create issues from `docs/backlog/Product_Backlog.csv` (labels `user-story`, `change-request`, `tech-debt`) and write `Closes #n` in pull requests. | Enes Küçükkaya |
 | F-5 | Dependencies were not locked; no environment template; no CI. | Not needed while one PC was used. | Fixed in M3: `requirements-lock.txt`, `.env.example`, `ci.yml`. | Davut Ayfer |
 
-Release commands for the product baseline (run by the project manager after the last pull request is merged):
+Release commands for the product baseline (run by the project manager after the last pull request was merged; done on 22 December 2026):
 
 ```
 git checkout main && git pull
