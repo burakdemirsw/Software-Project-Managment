@@ -1,7 +1,8 @@
 # Continuous integration for the Clinic Appointment System (SCM audit, document 3.2)
 # Runs on every push and pull request: install the locked dependencies, compile all
-# Python files and run the 9 business-rule tests. The 24 database tests need SQL Server
-# LocalDB and run on a member's Windows PC before each merge (technical debt TD-3).
+# Python files and run the 9 business-rule tests. A second job runs all 33 tests on SQLite
+# (CLINIC_DB_ENGINE=sqlite, same engine as the online demo). The full run on SQL Server
+# LocalDB is still done on a member's Windows PC before each merge.
 name: CI
 
 on:
@@ -31,3 +32,20 @@ jobs:
         run: |
           python -m coverage run --source=clinic -m unittest tests.test_clinic.SchedulingRulesTest -v
           python -m coverage report --include="clinic/scheduling.py" --fail-under=70
+
+  all-tests-sqlite:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      CLINIC_DB_ENGINE: sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install demo dependencies (no ODBC)
+        run: pip install -r requirements-deploy.txt
+      - name: All 33 tests on SQLite
+        run: python -m unittest discover -s tests -v

@@ -1,0 +1,23 @@
+# Render.com Blueprint: online demo of the Clinic Appointment System (free plan).
+# Uses SQLite (CLINIC_DB_ENGINE=sqlite). The database is created with sample data on
+# start-up. The free plan has no permanent disk, so the data goes back to the sample
+# data after every restart or deploy. The SQL Server LocalDB setup on our PCs is unchanged.
+services:
+  - type: web
+    name: clinic-appointment-system
+    runtime: python
+    plan: free
+    rootDir: app
+    branch: main
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn --workers 1 --bind 0.0.0.0:$PORT "clinic:create_app()"
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: CLINIC_DB_ENGINE
+        value: sqlite
+      - key: CLINIC_AUTO_INIT
+        value: "1"
+      - key: CLINIC_SECRET_KEY
+        generateValue: true
