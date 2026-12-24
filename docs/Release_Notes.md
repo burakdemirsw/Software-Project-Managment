@@ -11,6 +11,12 @@
 
 We use Semantic Versioning (MAJOR.MINOR.PATCH). Each version is a Git tag on `main`.
 
+## v1.1.0 (online demo, not yet tagged)
+
+- New: the app can also run on SQLite (`CLINIC_DB_ENGINE=sqlite`). SQL Server LocalDB stays the default.
+- New: `render.yaml` and `app/requirements-deploy.txt` for a free online demo on Render.com.
+- CI: a second job runs all 33 tests on SQLite.
+
 ## v1.0.0 (product baseline, Milestone 3, tag `v1.0.0` / `m3-baseline`)
 
 **Closed items**

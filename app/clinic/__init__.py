@@ -11,6 +11,8 @@ def create_app(test_config=None):
         SECRET_KEY=os.environ.get("CLINIC_SECRET_KEY", "dev-only-secret-change-me"),
         DB_SERVER=os.environ.get("CLINIC_DB_SERVER", r"(localdb)\MSSQLLocalDB"),
         DB_NAME=os.environ.get("CLINIC_DB_NAME", "ClinicAppointmentDB"),
+        DB_ENGINE=os.environ.get("CLINIC_DB_ENGINE", "mssql"),        # "mssql" or "sqlite"
+        SQLITE_PATH=os.environ.get("CLINIC_SQLITE_PATH"),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),

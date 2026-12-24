@@ -56,6 +56,28 @@ Demo accounts (from `database/seed.sql`, change them for real use):
 Open the database in SSMS with server name `(localdb)\MSSQLLocalDB` (Windows Authentication).
 Another server: set `CLINIC_DB_SERVER` and `CLINIC_DB_NAME` environment variables.
 
+## Online demo (Render.com, free)
+
+The repository has a Render Blueprint (`render.yaml`). It runs the same app on SQLite
+(`CLINIC_DB_ENGINE=sqlite`), so no SQL Server is needed on the server.
+
+1. Sign in to https://render.com with GitHub.
+2. **New > Blueprint**, choose this repository, branch `main`, then **Apply**.
+3. After the build, open the address Render shows (`https://clinic-appointment-system-....onrender.com`).
+
+Notes: the free plan sleeps after 15 minutes without visitors (first open takes about a minute),
+and the data goes back to the sample data after every restart or deploy. The demo accounts above
+work there too, so anyone with the link can log in: do not enter real patient data.
+
+Run the SQLite version on your own PC:
+
+```powershell
+cd app
+$env:CLINIC_DB_ENGINE = "sqlite"
+flask --app clinic init-db --seed     # creates app/instance/ClinicAppointmentDB.sqlite3
+flask --app clinic run
+```
+
 ## Tests
 
 ```bash
@@ -64,6 +86,7 @@ python -m unittest discover -s tests -v
 ```
 
 The database tests create and delete a separate database `ClinicAppointmentDB_Test`.
+With `CLINIC_DB_ENGINE=sqlite` the same 33 tests run on SQLite (CI does this on every push).
 
 ## Re-create the PM figures and Word files
 
